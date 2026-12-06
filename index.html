@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Magdy — Web Designer & Developer</title>
+<meta name="description" content="Portfolio of Ahmed Magdy: websites designed and built with care. See Hallwany Almagd and LUGX Gaming live.">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c; --surface:#131318; --line:#25252d; --text:#f4f4f6; --muted:#a2a2ad;
+  --accent:#8271ff; --accent-soft:rgba(130,113,255,.16);
+  --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,90%);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:10px;background:#fff;color:#000;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:10px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo i{font-style:normal;color:var(--accent)}
+.menu{display:flex;align-items:center;gap:6px;list-style:none}
+.menu a{display:block;padding:8px 16px;border-radius:99px;font-size:15px;color:var(--muted);transition:color .25s,background .25s}
+.menu a:hover,.menu a.active{color:var(--text);background:var(--surface)}
+.menu .cta{background:var(--text);color:#000;font-weight:600;margin-left:8px}
+.menu .cta:hover{background:var(--accent);color:#fff}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);cursor:pointer;font-size:20px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:600;font-size:16px;border:1px solid var(--line);transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#9a8cff}
+.btn.ghost:hover{border-color:var(--text)}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-260px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(130,113,255,.38),transparent 68%);filter:blur(20px);pointer-events:none}
+.hero .wrap{position:relative}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;color:var(--muted)}
+.status b{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+h1{font-size:clamp(52px,10vw,140px);line-height:.95;letter-spacing:-.04em;font-weight:800;margin:26px 0}
+.lead{max-width:540px;color:var(--muted);font-size:clamp(17px,2vw,20px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.enter>*{opacity:0;transform:translateY(26px);animation:in .9s var(--ease) forwards}
+.enter>*:nth-child(2){animation-delay:.1s}.enter>*:nth-child(3){animation-delay:.2s}
+.enter>*:nth-child(4){animation-delay:.3s}.enter>*:nth-child(5){animation-delay:.4s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* SECTIONS */
+section{padding:110px 0}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:12px}
+h2{font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.head{margin-bottom:56px;max-width:700px}
+.head p{color:var(--muted);margin-top:16px;font-size:18px}
+
+/* PROJECTS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.grid + .grid{margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:#3a3a46}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1b1b22}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .shot img{transform:scale(1.05)}
+.live{position:absolute;top:16px;left:16px;padding:6px 14px;border-radius:99px;background:rgba(10,10,12,.78);backdrop-filter:blur(8px);font-size:13px;display:flex;align-items:center;gap:8px}
+.live b{width:7px;height:7px;border-radius:50%;background:#3ddc97}
+.body{padding:30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.body h3{font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.body p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.tags li{padding:5px 13px;border-radius:99px;background:var(--accent-soft);color:#c9c1ff;font-size:13px}
+.body .btn{margin-top:auto;align-self:flex-start}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill{padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);transition:border-color .3s,transform .4s var(--ease)}
+.skill:hover{border-color:var(--accent);transform:translateY(-4px)}
+.skill h3{font-size:22px;margin-bottom:8px}
+.skill p{color:var(--muted);font-size:15px}
+
+/* CONTACT */
+.contact-box{border:1px solid var(--line);border-radius:36px;padding:clamp(34px,6vw,80px);background:linear-gradient(135deg,#17151f,#0f0f14);position:relative;overflow:hidden}
+.contact-box::after{content:"";position:absolute;width:420px;height:420px;right:-120px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(130,113,255,.35),transparent 70%)}
+.contact-box>*{position:relative;z-index:1}
+.contact-box h2{margin-bottom:30px}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px}
+footer{padding:34px 0 50px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:28px}
+footer a:hover{color:var(--text)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .burger{display:block}
+  .menu{position:absolute;top:100%;left:5%;right:5%;flex-direction:column;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;display:none}
+  .menu.open{display:flex}
+  .menu a{padding:14px 16px}.menu .cta{margin:6px 0 0;text-align:center}
+  section{padding:80px 0}
+}
+@media(max-width:520px){.skills{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.body .btn{align-self:stretch}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .enter>*,.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Ahmed Magdy<i>.</i></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact" class="cta">Contact me</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap enter">
+  
+    <h1>Ahmed<br>Magdy</h1>
+    <p class="lead">I design and build fast, good-looking websites with smooth interactions. Two of them are live right now, open them and take a look.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">See my work ↓</a>
+      <a class="btn ghost" href="https://ahmedmagdydev38-ctrl.github.io/hlwaney-almagd/" target="_blank" rel="noopener noreferrer">Hallwany Almagd ↗</a>
+      <a class="btn ghost" href="https://ahmedmagdydev38-ctrl.github.io/GAMING-SITE/" target="_blank" rel="noopener noreferrer">LUGX Gaming ↗</a>
+      <a class="btn ghost" href="https://id-preview--51c6b618-3258-4c6b-b9cb-65a3d5dbc6c5.lovable.app/index.html" target="_blank" rel="noopener">alfateh↗</a>
+      <a class="btn ghost" href="https://ahmedmagdydev38-ctrl.github.io/OURE-Cafe/" target="_blank" rel="noopener noreferrer">OURE-Cafe↗</a>
+   
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">Selected work</p>
+      <h2>Live websites you can open</h2>
+      <p>Each project is a real, working site. Click to explore it in a new tab.</p>
+
+    </div>
+    <!--	project1 -->
+    <div class="grid">
+      <article class="card reveal">
+        <a class="shot" href="https://ahmedmagdydev38-ctrl.github.io/hlwaney-almagd/" target="_blank" rel="noopener" aria-label="Open Hallwany Almagd website">
+          <img src="./images/hallwany project(2).png" alt="Hallwany Almagd homepage: Arabic sweets shop with a decorated tray of eastern sweets" loading="lazy" width="1672" height="941">
+          <span class="live"><b></b>Live site</span>
+        </a>
+        <div class="body">
+          <h3>Hallwany Almagd</h3>
+          <p>An Arabic, right-to-left storefront for an eastern sweets shop, with a warm brand feel and one-tap ordering through WhatsApp.</p>
+          <ul class="tags"><li>Web design</li><li>RTL / Arabic</li><li>WhatsApp ordering</li></ul>
+          <a class="btn primary" href="https://ahmedmagdydev38-ctrl.github.io/hlwaney-almagd/" target="_blank" rel="noopener">Visit website ↗</a>
+        </div>
+      </article>
+<!-- 	project2 -->
+      <article class="card reveal">
+        <a class="shot" href="https://ahmedmagdydev38-ctrl.github.io/GAMING-SITE/" target="_blank" rel="noopener" aria-label="Open LUGX Gaming website">
+          <img src="./images/lugex project(2).png" alt="LUGX Gaming homepage: blue hero with game cover cards and a discount badge" loading="lazy" width="2024" height="982">
+          <span class="live"><b></b>Live site</span>
+        </a>
+        <div class="body">
+          <h3>LUGX Gaming</h3>
+          <p>A bold game store with trending titles, discount badges and a cart, built to make browsing games quick and fun.</p>
+          <ul class="tags"><li>UI / UX</li><li>E-commerce</li><li>Interactions</li></ul>
+          <a class="btn primary" href="https://ahmedmagdydev38-ctrl.github.io/GAMING-SITE/" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+        </div>
+      </article>
+    </div>
+    <!-- 	project3 -->
+    <div class="grid">
+
+    <article class="card reveal">
+      <a class="shot" href="https://id-preview--51c6b618-3258-4c6b-b9cb-65a3d5dbc6c5.lovable.app/index.html" target="_blank" rel="noopener noreferrer" aria-label=" open alfateh website">
+        <img src="./images/alfath_website_only.png" alt="alfateh project" loading="lazy" width="2024" height="982">
+        <span class="live"><b></b>Live site</span>
+      </a>
+      <div class="body">
+        <h3>alfateh</h3>
+        <p>	Amazing business website An Arabic, right-to-left  and english .</p>
+        <ul class="tags"><li>UI / UX</li><li>E-commerce</li><li>Interactions</li></ul>
+        <a class="btn primary" href="https://id-preview--51c6b618-3258-4c6b-b9cb-65a3d5dbc6c5.lovable.app/index.html" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+      </div>
+    </article>
+  <!-- 	project4-->
+  <article class="card reveal">
+    <a class="shot" href="https://ahmedmagdydev38-ctrl.github.io/OURE-Cafe/" target="_blank" rel="noopener" aria-label="open oure seb site">
+      <img src="./images/Luxury Patisserie Chocolate Cake Landing Page.png" alt="OURE Cafe luxury chocolate cake and patisserie website" loading="lazy" width="2024" height="982">
+      <span class="live"><b></b>Live site</span>
+    </a>
+    <div class="body">
+      <h3>OURE Cafe</h3>
+      <p>
+        OURE is a premium French patisserie website showcasing elegant desserts through a luxurious design, refined visuals, and a warm blend of dark brown, gold, and cream tones..</p>
+      <ul class="tags"><li>UI / UX</li><li>E-commerce</li><li>Interactions</li></ul>
+      <a class="btn primary" href="https://ahmedmagdydev38-ctrl.github.io/OURE-Cafe/" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+    </div>
+  </article>
+</div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head reveal"><p class="kicker">What I do</p><h2>From idea to a finished site</h2></div>
+    <div class="skills">
+      <div class="skill reveal"><h3>Web design</h3><p>Clear layouts, strong typography and colors that fit the brand.</p></div>
+      <div class="skill reveal"><h3>Development</h3><p>Clean HTML, CSS and JavaScript that loads fast on any device.</p></div>
+      <div class="skill reveal"><h3>Motion</h3><p>Smooth, purposeful animation that guides the eye without slowing the page.</p></div>
+      <div class="skill reveal"><h3>UI / UX</h3><p>Simple flows so visitors find what they need and take action.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <p class="kicker">Let's work together</p>
+      <h2>some important links</h2>
+      <div class="contact-links">
+        <a class="btn primary"
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=ahmedmagdydev38@gmail.com"
+        target="_blank"rel="noopener noreferrer">
+        ahmedmagdydev38@gmail.com
+     </a>
+        <a class="btn ghost" href="https://wa.me/201130049823" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn ghost" href="tel:+201130049823">01130049823</a>
+        <a class="btn ghost" href="https://github.com/ahmedmagdydev38-ctrl" target="_blank" rel="noopener">githup↗</a>
+        
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ahmed Magdy</span>
+    <span><a href="https://github.com/ahmedmagdydev38-ctrl" target="_blank" rel="noopener noreferrer">github↗</a> 
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav'),burger=document.getElementById('burger'),menu=document.getElementById('menu');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='☰'}});
+const els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+}else els.forEach(el=>el.classList.add('show'));
+</script>
+</body>
+</html>
